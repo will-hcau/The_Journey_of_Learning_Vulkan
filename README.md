@@ -79,6 +79,7 @@ cmake --build build --target help
 | `src/basic/15_swapchain_recreation` | `swapchain_recreation` | Recreates swap-chain resources when the window is resized, minimized, or the surface reports an outdated or suboptimal swap chain. |
 | `src/basic/16_vertex_input` | `vertex_input` | Supplies interleaved position and color values from `TriangleExample` through a vertex buffer and pipeline input descriptions. |
 | `src/basic/17_vertex_buffer` | `vertex_buffer` | Allocates host-visible, host-coherent vertex memory, copies the interleaved vertex data into it, and draws from that buffer. |
+| `src/basic/18_staging_buffer` | `staging_buffer` | Uploads interleaved vertex data from a host-visible staging buffer to device-local vertex memory before drawing. |
 
 New examples will be added under `src`, ordered by number. For example:
 

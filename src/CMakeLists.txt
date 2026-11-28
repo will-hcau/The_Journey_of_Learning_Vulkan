@@ -16,3 +16,4 @@ add_subdirectory(basic/14_frame_in_flight ${CMAKE_BINARY_DIR}/cmake/14_frame_in_
 add_subdirectory(basic/15_swapchain_recreation ${CMAKE_BINARY_DIR}/cmake/15_swapchain_recreation)
 add_subdirectory(basic/16_vertex_input ${CMAKE_BINARY_DIR}/cmake/16_vertex_input)
 add_subdirectory(basic/17_vertex_buffer ${CMAKE_BINARY_DIR}/cmake/17_vertex_buffer)
+add_subdirectory(basic/18_staging_buffer ${CMAKE_BINARY_DIR}/cmake/18_staging_buffer)

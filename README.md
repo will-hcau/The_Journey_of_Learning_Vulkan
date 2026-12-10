@@ -81,6 +81,7 @@ cmake --build build --target help
 | `src/basic/17_vertex_buffer` | `vertex_buffer` | Allocates host-visible, host-coherent vertex memory, copies the interleaved vertex data into it, and draws from that buffer. |
 | `src/basic/18_staging_buffer` | `staging_buffer` | Uploads interleaved vertex data from a host-visible staging buffer to device-local vertex memory before drawing. |
 | `src/basic/19_index_buffer` | `index_buffer` | Uploads vertex and 16-bit index data through staging buffers into device-local memory, then draws a rectangle from four shared vertices. |
+| `src/basic/20_descriptor_and_uniform_buffer` | `descriptor_and_uniform_buffer` | Updates per-frame model, view, and projection matrices and binds them to the vertex shader through descriptor sets. |
 
 New examples will be added under `src`, ordered by number. For example:
 

@@ -18,7 +18,7 @@ add_custom_command(
 
 add_executable(images
     main.cpp src/commandBuffer.cpp src/graphicsPipeline.cpp src/device.cpp src/swapchain.cpp
-    src/vulkan_instance.cpp src/window.cpp src/buffer.cpp src/descriptorSets.cpp src/image.cpp "${SHADER_BINARY}")
+    src/vulkan_instance.cpp src/window.cpp src/buffer.cpp src/descriptorSets.cpp src/textureImage.cpp "${SHADER_BINARY}")
 set_target_properties(images PROPERTIES OUTPUT_NAME "21_images" RUNTIME_OUTPUT_DIRECTORY "$<1:${EXAMPLE_OUTPUT_DIRECTORY}>")
 target_compile_features(images PRIVATE cxx_std_20)
 target_include_directories(images PRIVATE include "${CMAKE_SOURCE_DIR}/include")

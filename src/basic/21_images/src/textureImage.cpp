@@ -1,4 +1,4 @@
-#include "image.hpp"
+#include "textureImage.hpp"
 
 #include <cstdint>
 #include <memory>
@@ -37,7 +37,7 @@ uint32_t findImageMemory(const Device& device, uint32_t allowed)
 }
 }
 
-Image::Image(const Device& device, const std::filesystem::path& path)
+TextureImage::TextureImage(const Device& device, const std::filesystem::path& path)
 {
     int width = 0, height = 0, sourceChannels = 0;
     const std::string filename = path.string();
@@ -120,7 +120,7 @@ Image::Image(const Device& device, const std::filesystem::path& path)
     LOG_INFO("Image loaded and uploaded successfully: " << path);
 }
 
-void Image::transition(const vk::raii::CommandBuffer& cmd, vk::ImageLayout oldLayout,
+void TextureImage::transition(const vk::raii::CommandBuffer& cmd, vk::ImageLayout oldLayout,
                        vk::ImageLayout newLayout) const
 {
     vk::ImageMemoryBarrier2 barrier{
@@ -150,7 +150,7 @@ void Image::transition(const vk::raii::CommandBuffer& cmd, vk::ImageLayout oldLa
     cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount = 1, .pImageMemoryBarriers = &barrier});
 }
 
-void Image::copyFrom(const vk::raii::CommandBuffer& cmd, const vk::raii::Buffer& buffer,
+void TextureImage::copyFrom(const vk::raii::CommandBuffer& cmd, const vk::raii::Buffer& buffer,
                      uint32_t width, uint32_t height) const
 {
     const vk::BufferImageCopy region{

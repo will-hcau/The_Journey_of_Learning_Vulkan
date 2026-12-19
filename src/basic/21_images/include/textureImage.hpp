@@ -7,10 +7,10 @@
 #include "device.hpp"
 
 /** Owns a device-local image uploaded from an image file. */
-class Image
+class TextureImage
 {
 public:
-    Image(const Device&, const std::filesystem::path&);
+    TextureImage(const Device&, const std::filesystem::path&);
 
     const vk::raii::Image& handle() const { return _image; }
     vk::Format format() const { return _format; }

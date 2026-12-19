@@ -14,7 +14,7 @@
 #include "descriptorSets.hpp"
 #include "device.hpp"
 #include "graphicsPipeline.hpp"
-#include "image.hpp"
+#include "textureImage.hpp"
 #include "log.h"
 #include "swapchain.hpp"
 #include "vulkan_config.hpp"
@@ -44,7 +44,7 @@ public:
         _surface = std::make_unique<vk::raii::SurfaceKHR>(_instance->createSurface(*_window));
         _device = std::make_unique<Device>(*_instance, *_surface);
         // Upload once. The image stays in the shader read layout after initialization.
-        _texture = std::make_unique<Image>(*_device, directory / "texture.jpg");
+        _texture = std::make_unique<TextureImage>(*_device, directory / "texture.jpg");
         _swapchain = std::make_unique<Swapchain>(*_device, *_surface, *_window);
         _descriptorSets = std::make_unique<DescriptorSets>(*_device, framesInFlight);
         for (uint32_t frame = 0; frame < framesInFlight; ++frame)
@@ -217,7 +217,7 @@ private:
     std::unique_ptr<VulkanInstance> _instance;
     std::unique_ptr<vk::raii::SurfaceKHR> _surface;
     std::unique_ptr<Device> _device;
-    std::unique_ptr<Image> _texture;
+    std::unique_ptr<TextureImage> _texture;
     std::unique_ptr<Swapchain> _swapchain;
     std::array<std::unique_ptr<UniformBuffer>, framesInFlight> _uniformBuffers;
     std::unique_ptr<DescriptorSets> _descriptorSets;

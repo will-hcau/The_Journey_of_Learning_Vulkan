@@ -19,3 +19,4 @@ add_subdirectory(basic/17_vertex_buffer ${CMAKE_BINARY_DIR}/cmake/17_vertex_buff
 add_subdirectory(basic/18_staging_buffer ${CMAKE_BINARY_DIR}/cmake/18_staging_buffer)
 add_subdirectory(basic/19_index_buffer ${CMAKE_BINARY_DIR}/cmake/19_index_buffer)
 add_subdirectory(basic/20_descriptor_and_uniform_buffer ${CMAKE_BINARY_DIR}/cmake/20_descriptor_and_uniform_buffer)
+add_subdirectory(basic/21_images ${CMAKE_BINARY_DIR}/cmake/21_images)

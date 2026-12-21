@@ -1,7 +1,7 @@
 struct VertexInput
 {
     [[vk::location(0)]] float2 position;
-    [[vk::location(1)]] float2 texCoord;
+    [[vk::location(2)]] float2 texCoord;
 };
 
 struct UniformBufferObject

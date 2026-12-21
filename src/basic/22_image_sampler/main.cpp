@@ -26,13 +26,13 @@
 class TriangleExample
 {
 public:
-    // Map the full image onto the rectangle. Each corner carries a normalized UV.
-    // Store each rectangle corner once; the index list reuses the shared diagonal.
+    // Store the position, RGB color, and normalized UV for each rectangle corner.
+    // The index list reuses the shared diagonal.
     inline static const std::array<TriangleVertex, 4> vertices = {{
-        {{-0.5F, -0.5F}, {0.0F, 1.0F}},
-        {{0.5F, -0.5F}, {1.0F, 1.0F}},
-        {{0.5F, 0.5F}, {1.0F, 0.0F}},
-        {{-0.5F, 0.5F}, {0.0F, 0.0F}}}};
+        {{-0.5F, -0.5F}, {1.0F, 0.0F, 0.0F}, {0.0F, 1.0F}},
+        {{0.5F, -0.5F}, {0.0F, 1.0F, 0.0F}, {1.0F, 1.0F}},
+        {{0.5F, 0.5F}, {0.0F, 0.0F, 1.0F}, {1.0F, 0.0F}},
+        {{-0.5F, 0.5F}, {1.0F, 1.0F, 1.0F}, {0.0F, 0.0F}}}};
     inline static const std::array<uint16_t, 6> indices = {{0, 1, 2, 2, 3, 0}};
 
     void setup(const std::filesystem::path& directory)

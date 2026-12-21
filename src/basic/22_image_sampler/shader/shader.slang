@@ -1,0 +1,41 @@
+struct VertexInput
+{
+    [[vk::location(0)]] float2 position;
+    [[vk::location(1)]] float2 texCoord;
+};
+
+struct UniformBufferObject
+{
+    column_major float4x4 model;
+    column_major float4x4 view;
+    column_major float4x4 proj;
+};
+
+[[vk::binding(0, 0)]]
+ConstantBuffer<UniformBufferObject> ubo;
+
+[[vk::binding(1, 0)]]
+Sampler2D colorTexture;
+
+struct VertexOutput
+{
+    float2 texCoord; // Interpolated across the triangle before fragment shading.
+    float4 sv_position : SV_Position;
+};
+
+[shader("vertex")]
+VertexOutput vertMain(VertexInput input)
+{
+    VertexOutput output;
+    const float4 localPosition = float4(input.position, 0.0, 1.0);
+    output.sv_position = mul(ubo.proj, mul(ubo.view, mul(ubo.model, localPosition)));
+    output.texCoord = input.texCoord;
+    return output;
+}
+
+[shader("fragment")]
+float4 fragMain(VertexOutput inVert) : SV_Target
+{
+    // UVs locate a color in the texture; they are not themselves the output color.
+    return colorTexture.Sample(inVert.texCoord);
+}

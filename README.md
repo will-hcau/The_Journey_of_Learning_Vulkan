@@ -84,6 +84,7 @@ cmake --build build --target help
 | `src/basic/20_descriptor_and_uniform_buffer` | `descriptor_and_uniform_buffer` | Updates per-frame model, view, and projection matrices and binds them to the vertex shader through descriptor sets. |
 | `src/basic/21_images` | `images` | Decodes a texture with stb_image, uploads it through a staging buffer, and transitions the GPU image for shader reads. |
 | `src/basic/22_image_sampler` | `image_sampler` | Renders a rotating textured rectangle by passing UVs to the fragment shader and sampling through a combined image sampler. |
+| `src/basic/23_depth_buffer` | `depth_buffer` | Renders overlapping textured planes with depth testing and writing, recreating depth attachments when the window resizes. |
 
 New examples will be added under `src`, ordered by number. For example:
 

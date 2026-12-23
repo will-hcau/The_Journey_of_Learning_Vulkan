@@ -45,6 +45,20 @@ FetchContent_Declare(tinyobjloader
     GIT_TAG release
     GIT_SHALLOW TRUE
 )
+FetchContent_Declare(tinygltf
+    GIT_REPOSITORY https://github.com/syoyo/tinygltf.git
+    GIT_TAG v2.9.5
+    GIT_SHALLOW TRUE
+)
+
+# Build tinygltf as a static library without its standalone examples or install rules.
+set(TINYGLTF_HEADER_ONLY OFF CACHE BOOL "" FORCE)
+set(TINYGLTF_BUILD_LOADER_EXAMPLE OFF CACHE BOOL "" FORCE)
+set(TINYGLTF_BUILD_GL_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(TINYGLTF_BUILD_VALIDATOR_EXAMPLE OFF CACHE BOOL "" FORCE)
+set(TINYGLTF_BUILD_BUILDER_EXAMPLE OFF CACHE BOOL "" FORCE)
+set(TINYGLTF_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(TINYGLTF_INSTALL OFF CACHE BOOL "" FORCE)
 
 # GLM 1.0.1 declares an older CMake minimum. Apply a compatibility floor
 # while configuring it with newer CMake releases.
@@ -52,7 +66,19 @@ FetchContent_MakeAvailable(glfw tinyobjloader)
 if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.0)
     set(CMAKE_POLICY_VERSION_MINIMUM 3.10)
 endif()
-FetchContent_MakeAvailable(glm)
+FetchContent_MakeAvailable(glm tinygltf)
 unset(CMAKE_POLICY_VERSION_MINIMUM)
 
+# tinygltf v2.9.5's bundled JSON header uses a literal-operator spelling
+# deprecated by Clang. Keep the suppression scoped to the dependency.
+if(CMAKE_CXX_COMPILER_ID MATCHES "^(AppleClang|Clang)$")
+    include(CheckCXXCompilerFlag)
+    check_cxx_compiler_flag("-Wno-deprecated-literal-operator" HAS_NO_DEPRECATED_LITERAL_OPERATOR)
+    if(HAS_NO_DEPRECATED_LITERAL_OPERATOR)
+        target_compile_options(tinygltf PRIVATE -Wno-deprecated-literal-operator)
+    endif()
+endif()
+
 add_subdirectory(src)
+
+target_link_libraries(loading_models PRIVATE tinygltf)

@@ -50,3 +50,6 @@ vcpkg_installed/
 Testing/
 .cache/
 .DS_Store
+
+# Wavefront model asset
+!assets/viking_room/viking_room.obj

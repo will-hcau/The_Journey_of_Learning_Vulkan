@@ -22,3 +22,5 @@ add_subdirectory(basic/20_descriptor_and_uniform_buffer ${CMAKE_BINARY_DIR}/cmak
 add_subdirectory(basic/21_images ${CMAKE_BINARY_DIR}/cmake/21_images)
 add_subdirectory(basic/22_image_sampler ${CMAKE_BINARY_DIR}/cmake/22_image_sampler)
 add_subdirectory(basic/23_depth_buffer ${CMAKE_BINARY_DIR}/cmake/23_depth_buffer)
+
+add_subdirectory(basic/24_loading_models ${CMAKE_BINARY_DIR}/cmake/24_loading_models)

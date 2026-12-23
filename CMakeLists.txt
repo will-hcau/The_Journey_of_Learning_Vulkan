@@ -46,6 +46,13 @@ FetchContent_Declare(tinyobjloader
     GIT_SHALLOW TRUE
 )
 
-FetchContent_MakeAvailable(glfw glm tinyobjloader)
+# GLM 1.0.1 declares an older CMake minimum. Apply a compatibility floor
+# while configuring it with newer CMake releases.
+FetchContent_MakeAvailable(glfw tinyobjloader)
+if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.0)
+    set(CMAKE_POLICY_VERSION_MINIMUM 3.10)
+endif()
+FetchContent_MakeAvailable(glm)
+unset(CMAKE_POLICY_VERSION_MINIMUM)
 
 add_subdirectory(src)

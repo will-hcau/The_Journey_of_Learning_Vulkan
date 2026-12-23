@@ -1,0 +1,4 @@
+# Companion material for the tutorial's Texture1 face assignment.
+newmtl Texture1
+Kd 1.0 1.0 1.0
+map_Kd viking_room.png

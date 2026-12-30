@@ -9,7 +9,7 @@ This is a CMake-based educational project containing small C++20 examples for le
 - Git
 - Vulkan SDK (recommended for Vulkan examples)
 
-The project downloads and builds GLFW, GLM, and tinyobjloader from source using CMake's `FetchContent`. No separate installation of these libraries is required.
+The project downloads and builds GLFW, GLM, tinyobjloader, and tinygltf from source using CMake's `FetchContent`. No separate installation of these libraries is required.
 
 ## Setup and build
 
@@ -86,6 +86,16 @@ cmake --build build --target help
 | `src/basic/22_image_sampler` | `image_sampler` | Renders a rotating textured rectangle by passing UVs to the fragment shader and sampling through a combined image sampler. |
 | `src/basic/23_depth_buffer` | `depth_buffer` | Renders overlapping textured planes with depth testing and writing, recreating depth attachments when the window resizes. |
 | `src/basic/24_loading_models` | `loading_models` | Loads and deduplicates a textured OBJ with tinyobjloader, then renders it with depth testing. |
+| `src/basic/25_loading_gltf` | `loading_gltf` | Loads a textured glTF mesh with tinygltf and selects the OBJ or glTF reader by file extension. |
+
+To build and run Sample 25 on macOS or Linux, use
+
+```bash
+cmake --build build --target loading_gltf
+./build/src/basic/25_loading_gltf/25_loading_gltf
+```
+
+Sample 25 loads one indexed triangle primitive with a base color texture. Scene transforms and multiple materials are reserved for later samples.
 
 New examples will be added under `src`, ordered by number. For example:
 
@@ -104,3 +114,5 @@ Original code in this repository is licensed under the [MIT License](LICENSE).
 Third-party code and dependencies retain their respective licenses and copyright notices. This license does not override upstream license terms.
 
 The [Viking room model](assets/viking_room/ATTRIBUTION.md) is licensed under CC BY 4.0.
+
+[BoxTextured](assets/box_textured/README.md) is © 2017 Cesium and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Cesium logo is a trademark of Cesium. See the [model license](assets/box_textured/LICENSE.md) for details.

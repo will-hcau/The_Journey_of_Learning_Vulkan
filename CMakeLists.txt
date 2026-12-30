@@ -81,4 +81,3 @@ endif()
 
 add_subdirectory(src)
 
-target_link_libraries(loading_models PRIVATE tinygltf)

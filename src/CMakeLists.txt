@@ -26,3 +26,5 @@ add_subdirectory(basic/23_depth_buffer ${CMAKE_BINARY_DIR}/cmake/23_depth_buffer
 add_subdirectory(basic/24_loading_models ${CMAKE_BINARY_DIR}/cmake/24_loading_models)
 
 add_subdirectory(basic/25_loading_gltf ${CMAKE_BINARY_DIR}/cmake/25_loading_gltf)
+
+add_subdirectory(basic/26_scene_transforms ${CMAKE_BINARY_DIR}/cmake/26_scene_transforms)

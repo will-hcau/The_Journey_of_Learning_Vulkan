@@ -85,6 +85,7 @@ cmake --build build --target help
 - **23 Depth buffering** (`depth_buffer`) — Renders overlapping textured planes with depth testing and writing, recreating depth attachments when the window resizes.
 - **24 Loading OBJ models** (`loading_models`) — Loads and deduplicates a textured OBJ with tinyobjloader, then renders it with depth testing.
 - **25 Loading glTF models** (`loading_gltf`) — Loads a textured glTF mesh with tinygltf and selects the OBJ or glTF reader by file extension.
+- **26 Scene transforms** (`scene_transforms`) — Traverses glTF nodes and sends each world matrix to the vertex shader using a push constant.
 
 To build and run Sample 25 on macOS or Linux, use
 
@@ -93,7 +94,7 @@ cmake --build build --target loading_gltf
 ./build/src/basic/25_loading_gltf/25_loading_gltf
 ```
 
-Sample 25 loads one indexed triangle primitive with a base color texture. Scene transforms and multiple materials are reserved for later samples.
+Sample 25 loads one indexed triangle primitive with a base color texture. Sample 26 applies the original glTF node transforms in the vertex shader. Both samples currently use one mesh and one material.
 
 Examples are ordered by number as the tutorial progresses.
 

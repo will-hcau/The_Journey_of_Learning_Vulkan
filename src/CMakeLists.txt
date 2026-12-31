@@ -28,3 +28,5 @@ add_subdirectory(basic/24_loading_models ${CMAKE_BINARY_DIR}/cmake/24_loading_mo
 add_subdirectory(basic/25_loading_gltf ${CMAKE_BINARY_DIR}/cmake/25_loading_gltf)
 
 add_subdirectory(basic/26_scene_transforms ${CMAKE_BINARY_DIR}/cmake/26_scene_transforms)
+
+add_subdirectory(basic/27_multiple_materials ${CMAKE_BINARY_DIR}/cmake/27_multiple_materials)

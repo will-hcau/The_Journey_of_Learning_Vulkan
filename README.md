@@ -86,6 +86,7 @@ cmake --build build --target help
 - **24 Loading OBJ models** (`loading_models`) — Loads and deduplicates a textured OBJ with tinyobjloader, then renders it with depth testing.
 - **25 Loading glTF models** (`loading_gltf`) — Loads a textured glTF mesh with tinygltf and selects the OBJ or glTF reader by file extension.
 - **26 Scene transforms** (`scene_transforms`) — Traverses glTF nodes and sends each world matrix to the vertex shader using a push constant.
+- **27 Multiple materials** (`multiple_materials`) — Renders the Lowpoly City glTF scene with per-material base color textures and factors.
 
 To build and run Sample 25 on macOS or Linux, use
 

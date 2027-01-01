@@ -87,17 +87,8 @@ cmake --build build --target help
 - **25 Loading glTF models** (`loading_gltf`) — Loads a textured glTF mesh with tinygltf and selects the OBJ or glTF reader by file extension.
 - **26 Scene transforms** (`scene_transforms`) — Traverses glTF nodes and sends each world matrix to the vertex shader using a push constant.
 - **27 Multiple materials** (`multiple_materials`) — Renders the Lowpoly City glTF scene with per-material base color textures and factors.
-
-To build and run Sample 25 on macOS or Linux, use
-
-```bash
-cmake --build build --target loading_gltf
-./build/src/basic/25_loading_gltf/25_loading_gltf
-```
-
-Sample 25 loads one indexed triangle primitive with a base color texture. Sample 26 applies the original glTF node transforms in the vertex shader. Both samples currently use one mesh and one material.
-
-Examples are ordered by number as the tutorial progresses.
+- **28 Refactoring** (`refactoring`) — Organizes the renderer and application into an extensible engine foundation.
+- **29 Mipmaps** (`mipmaps`) — Generates texture mip chains using Vulkan blits, with tiling capability checks and a single-level fallback.
 
 ## License
 

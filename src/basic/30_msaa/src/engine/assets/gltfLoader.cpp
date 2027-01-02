@@ -168,7 +168,11 @@ std::vector<MeshInstance> sceneInstances(const tinygltf::Model& model, const std
 
 ModelTexture readBaseColor(const tinygltf::Model& model, const tinygltf::Material& material)
 {
-    const auto& info = material.pbrMetallicRoughness.baseColorTexture;
+    auto info = material.pbrMetallicRoughness.baseColorTexture;
+    // Cafe Bernini stores its visible maps as emissive textures. Use that map
+    // as the sample's color texture when a base-color texture is not supplied.
+    if (info.index < 0 && material.emissiveTexture.index >= 0)
+        info = material.emissiveTexture;
     if (info.index < 0)
         return {}; // White texture lets the base color factor show through.
     if (info.texCoord != 0)

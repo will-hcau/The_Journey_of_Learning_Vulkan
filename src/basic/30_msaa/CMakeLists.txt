@@ -38,5 +38,7 @@ endif()
 add_custom_target(msaa_assets
     COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_SOURCE_DIR}/assets/lowpoly_city"
             "${EXAMPLE_OUTPUT_DIRECTORY}/lowpoly_city"
+    COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_SOURCE_DIR}/assets/caffe_bernini"
+            "${EXAMPLE_OUTPUT_DIRECTORY}/caffe_bernini"
     VERBATIM)
 add_dependencies(msaa msaa_assets)

@@ -1,9 +1,6 @@
 #pragma once
 
 #include <filesystem>
-#include <memory>
-
-#include "cameraController.hpp"
 #include "engine.hpp"
 
 class Application
@@ -16,6 +13,4 @@ private:
     Engine _engine;
     Scene _scene;
     Camera _camera;
-
-    std::unique_ptr<CameraController> _cameraController;
 };

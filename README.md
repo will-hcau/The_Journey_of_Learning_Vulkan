@@ -89,6 +89,7 @@ cmake --build build --target help
 - **27 Multiple materials** (`multiple_materials`) — Renders the Lowpoly City glTF scene with per-material base color textures and factors.
 - **28 Refactoring** (`refactoring`) — Organizes the renderer and application into an extensible engine foundation.
 - **29 Mipmaps** (`mipmaps`) — Generates texture mip chains using Vulkan blits, with tiling capability checks and a single-level fallback.
+- **30 MSAA** (`msaa`) — Renders the Lowpoly City with multisampled color and depth attachments, then resolves the color image for presentation.
 
 ## License
 

@@ -28,3 +28,4 @@ add_subdirectory(basic/26_scene_transforms ${CMAKE_BINARY_DIR}/cmake/26_scene_tr
 add_subdirectory(basic/27_multiple_materials ${CMAKE_BINARY_DIR}/cmake/27_multiple_materials)
 add_subdirectory(basic/28_refactoring ${CMAKE_BINARY_DIR}/cmake/28_refactoring)
 add_subdirectory(basic/29_mipmaps ${CMAKE_BINARY_DIR}/cmake/29_mipmaps)
+add_subdirectory(basic/30_msaa ${CMAKE_BINARY_DIR}/cmake/30_msaa)

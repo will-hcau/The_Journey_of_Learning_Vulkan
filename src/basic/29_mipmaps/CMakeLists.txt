@@ -36,7 +36,8 @@ else()
 endif()
 
 add_custom_target(mipmaps_assets
-    COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_SOURCE_DIR}/assets/lowpoly_city"
-            "${EXAMPLE_OUTPUT_DIRECTORY}/lowpoly_city"
+    COMMAND "${CMAKE_COMMAND}" -E rm -rf "${EXAMPLE_OUTPUT_DIRECTORY}/checkerboard"
+    COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_SOURCE_DIR}/assets/checkerboard"
+            "${EXAMPLE_OUTPUT_DIRECTORY}/checkerboard"
     VERBATIM)
 add_dependencies(mipmaps mipmaps_assets)

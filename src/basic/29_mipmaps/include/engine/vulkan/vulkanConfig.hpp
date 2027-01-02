@@ -8,7 +8,7 @@
 namespace vulkanConfig
 {
 // Vulkan application and engine identification
-inline constexpr const char* kApplicationName = "Lowpoly City";
+inline constexpr const char* kApplicationName = "Mipmap Checkerboard";
 inline constexpr const char* kEngineName = "Example Engine";
 
 /** @brief Vulkan application version reported during instance creation. */
